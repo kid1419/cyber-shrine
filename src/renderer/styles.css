@@ -795,6 +795,21 @@ body {
   font-size: 11px;
   color: rgba(255, 232, 180, 0.72);
 }
+.deity-lit-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: #ffb347;
+  box-shadow: 0 0 6px #ff9a2e, 0 0 11px rgba(255, 180, 72, 0.7);
+  pointer-events: none;
+}
+.deity-lit-dot.out {
+  background: #8f887d;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
 
 /* Settings UI */
 .setting-group {

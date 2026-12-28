@@ -344,11 +344,21 @@
   function renderDeityGrid() {
     if (!appState) return;
     const all = getAllDeities(appState.customDeities, appState.plaqueOverrides);
+    const byDeity = appState.incenseByDeity || {};
+    const now = Date.now();
     el.deityGrid.innerHTML = '';
     for (const d of all) {
       const card = document.createElement('button');
       card.className = 'deity-card' + (d.id === appState.selectedDeity ? ' active' : '');
+      const calc = computeIncenseProgress(byDeity[d.id], now);
+      let dotHtml = '';
+      if (calc.hasIncense && !calc.isBurnedOut) {
+        dotHtml = `<span class="deity-lit-dot" title="香火燃烧中 · 剩余 ${formatRemainingTime(calc.remainingMs)}"></span>`;
+      } else if (calc.hasIncense && calc.isBurnedOut) {
+        dotHtml = '<span class="deity-lit-dot out" title="香火已燃尽"></span>';
+      }
       card.innerHTML = `
+        ${dotHtml}
         <img src="${d.assetPath}" alt="${d.name}" draggable="false" />
         <span class="name">${d.name}</span>
         <span class="tag">${d.plaque || '心诚则灵'}</span>
@@ -438,7 +448,9 @@
     if (!isOpen) {
       target.classList.add('open');
       target.setAttribute('aria-hidden', 'false');
-      if (target === el.drawerSettings) {
+      if (target === el.drawerDeities) {
+        renderDeityGrid();
+      } else if (target === el.drawerSettings) {
         requestAnimationFrame(() => durationTabsCtrl.refresh());
       }
     }
@@ -446,18 +458,20 @@
 
   function updateIncenseHint(calc) {
     const c = calc || computeIncenseProgress(appState?.incense, Date.now());
-    let text = '点击右侧香筒请香（一炷三支）';
+    const deity = getDeityById(appState?.selectedDeity, appState?.customDeities, appState?.plaqueOverrides);
+    const dName = deity ? deity.name : '神像';
+    let text = `点击右侧香筒为${dName}请香（一炷三支）`;
     let shouldPulse = true;
 
     if (incense.isAnimating()) {
-      text = '圣火焚香中，敬请凝神…';
+      text = `正在为${dName}点香…`;
       shouldPulse = false;
     } else if (c.hasIncense && !c.isBurnedOut) {
       const pct = Math.round(c.remainingRatio * 100);
-      text = `香火燃烧中 · 剩余 ${formatRemainingTime(c.remainingMs)}（约 ${pct}%）`;
+      text = `${dName}香火燃烧中 · 剩余 ${formatRemainingTime(c.remainingMs)}（约 ${pct}%）`;
       shouldPulse = false;
     } else if (c.hasIncense && c.isBurnedOut) {
-      text = '香火已燃尽 · 点击香板可清灰续新香';
+      text = `${dName}香火已燃尽 · 点击香筒可清灰续新香`;
       shouldPulse = true;
     }
 
@@ -601,6 +615,8 @@
     appState = await window.shrineAPI.updateState({ selectedDeity: deityId });
     const nextDeity = getDeityById(appState.selectedDeity, appState.customDeities, appState.plaqueOverrides);
     applyDeity(nextDeity);
+    incense.setState(appState.incense);
+    updateIncenseHint();
 
     el.doorSeamGlow.classList.add('flare');
     await new Promise((r) => setTimeout(r, 200));
@@ -629,6 +645,7 @@
     appState = await window.shrineAPI.lightIncense();
     incense.startLightingCeremony(appState.incense);
     updateIncenseHint();
+    renderDeityGrid();
   });
 
   el.plaque.addEventListener('click', () => toggleDrawer(el.drawerDeities));
@@ -702,6 +719,8 @@
       appState = res.state;
       const nextDeity = getDeityById(appState.selectedDeity, appState.customDeities, appState.plaqueOverrides);
       applyDeity(nextDeity);
+      incense.setState(appState.incense);
+      updateIncenseHint();
       showBlessing(`已移出自定义神像：${deity.name}`);
     }
   });
@@ -731,6 +750,8 @@
       closeDrawers();
       const created = getDeityById(appState.selectedDeity, appState.customDeities, appState.plaqueOverrides);
       applyDeity(created);
+      incense.setState(appState.incense);
+      updateIncenseHint();
       vfx.spikeGodRays(1.3, 0.5);
       vfx.burstSparks(0.5, 0.52, 60, 0.4);
       audio.playSwitchDeity();
@@ -771,6 +792,7 @@
     appState = await window.shrineAPI.fastForwardIncense(0.2);
     incense.setState(appState.incense);
     updateIncenseHint();
+    renderDeityGrid();
     audio.playSwitchDeity();
   });
 
@@ -778,6 +800,7 @@
     appState = await window.shrineAPI.clearIncense();
     incense.setState(null);
     updateIncenseHint();
+    renderDeityGrid();
   });
 
   el.btnEmergencyRestore.addEventListener('click', () => {

@@ -174,11 +174,11 @@
 
     setState(incenseState) {
       this.incenseState = incenseState;
+      this.ceremony = null;
+      this.bounce = 0;
       const calc = computeIncenseProgress(incenseState, Date.now());
       this.lastDropCounts = calc.hasIncense ? calc.sticks.map((s) => s.ashDropCount) : [0, 0, 0];
-      if (!incenseState || !this.ceremony) {
-        this.onFlameClear();
-      }
+      this.onFlameClear();
     }
 
     startLightingCeremony(newIncenseState) {

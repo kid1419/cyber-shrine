@@ -1,6 +1,6 @@
 {
   "name": "cyber-shrine",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "赛博电子神龛 - Windows 桌面仪式感互动神龛（支持 Wallpaper Engine）",
   "main": "src/main.js",
   "homepage": "https://github.com/kid1419/cyber-shrine",
@@ -12,9 +12,59 @@
     "start": "electron .",
     "start:tray": "electron . --tray",
     "build-bridge": "dotnet build desktop-bridge/DesktopBridge.csproj -c Release",
+    "publish-bridge": "dotnet publish desktop-bridge/DesktopBridge.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:DebugSymbols=false -o desktop-bridge/publish",
+    "build:exe": "npm run publish-bridge && electron-builder --win portable",
     "test-logic": "node scripts/test_incense_math.js && node scripts/test_jiaobei.js && node scripts/test_deity_binding.js && node scripts/test_updater.js"
   },
-  "dependencies": {
-    "electron": "^35.0.0"
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0",
+    "rcedit": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.kid1419.cybershrine",
+    "productName": "CyberShrine",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "afterPack": "scripts/after_pack.js",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "assets/deities/*.png",
+      "assets/scene/**/*",
+      "assets/tray-icon.png",
+      "assets/tray-icon.ico",
+      "assets/app-icon.ico",
+      "!assets/raw/**",
+      "!assets/raw_gpt/**",
+      "!assets/raw_pixar/**"
+    ],
+    "extraResources": [
+      {
+        "from": "desktop-bridge/publish",
+        "to": "desktop-bridge",
+        "filter": [
+          "DesktopBridge.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CyberShrine-${version}-Portable.exe"
+    }
   }
 }

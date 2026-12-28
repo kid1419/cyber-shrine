@@ -73,12 +73,15 @@ async function checkForUpdates(currentVersion) {
     const res = await fetchJson(RELEASES_API, ua, 10000);
     const d = res.data || {};
     const latest = normalizeVersion(d.tag_name || d.name || cur);
+    const assets = Array.isArray(d.assets) ? d.assets : [];
+    const exeAsset = assets.find((a) => a && typeof a.name === 'string' && a.name.toLowerCase().endsWith('.exe'));
     return {
       ok: true,
       currentVersion: cur,
       latestVersion: latest,
       hasUpdate: compareSemver(latest, cur) > 0,
       releaseUrl: d.html_url || RELEASES_PAGE,
+      downloadUrl: exeAsset ? exeAsset.browser_download_url : (d.html_url || RELEASES_PAGE),
       releaseName: d.name || `v${latest}`,
       releaseNotes: typeof d.body === 'string' ? d.body.trim().slice(0, 1200) : '',
       publishedAt: d.published_at || '',
@@ -96,6 +99,7 @@ async function checkForUpdates(currentVersion) {
           latestVersion: latest,
           hasUpdate: compareSemver(latest, cur) > 0,
           releaseUrl: RELEASES_PAGE,
+          downloadUrl: RELEASES_PAGE,
           releaseName: `v${latest}`,
           releaseNotes: '',
           publishedAt: '',

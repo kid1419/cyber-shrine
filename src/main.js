@@ -12,9 +12,12 @@ if (!gotLock) {
   app.quit();
   process.exit(0);
 }
+app.setAppUserModelId('com.kid1419.cybershrine');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
-const BRIDGE_EXE = path.join(ROOT_DIR, 'desktop-bridge', 'bin', 'Release', 'net6.0-windows', 'DesktopBridge.exe');
+const BRIDGE_EXE = app.isPackaged
+  ? path.join(process.resourcesPath, 'desktop-bridge', 'DesktopBridge.exe')
+  : path.join(ROOT_DIR, 'desktop-bridge', 'bin', 'Release', 'net6.0-windows', 'DesktopBridge.exe');
 const TRAY_ICON_PATH = path.join(ROOT_DIR, 'assets', 'tray-icon.png');
 const STATE_PATH = path.join(app.getPath('userData'), 'state.json');
 const CUSTOM_DEITIES_DIR = path.join(app.getPath('userData'), 'custom-deities');
@@ -30,10 +33,10 @@ const DEFAULT_STATE = {
   hideTaskbar: true,
   hideWindows: true,
   highVfx: true,
-  incense: null
+  incenseByDeity: {}
 };
 
-let state = { ...DEFAULT_STATE };
+let state = { ...DEFAULT_STATE, incenseByDeity: {} };
 let mainWindow = null;
 let tray = null;
 let bridgeProc = null;
@@ -47,22 +50,45 @@ let exitFallbackTimer = null;
 let bridgeClosedCleanly = false;
 
 // --- Persistent state ---
+function getActiveIncense(deityId = state.selectedDeity) {
+  const map = state.incenseByDeity;
+  if (!map || typeof map !== 'object') return null;
+  const entry = map[deityId];
+  return (entry && entry.active) ? entry : null;
+}
+
 function loadState() {
   try {
     if (fs.existsSync(STATE_PATH)) {
       const raw = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+      const incenseByDeity = (raw.incenseByDeity && typeof raw.incenseByDeity === 'object' && !Array.isArray(raw.incenseByDeity))
+        ? { ...raw.incenseByDeity }
+        : {};
+      const selectedDeity = raw.selectedDeity || DEFAULT_STATE.selectedDeity;
+
+      // Migrate legacy single-slot raw.incense into incenseByDeity
+      if (raw.incense && raw.incense.active) {
+        const legacyDeityId = raw.incense.deityId || selectedDeity;
+        if (!incenseByDeity[legacyDeityId]) {
+          incenseByDeity[legacyDeityId] = { ...raw.incense, deityId: legacyDeityId };
+        }
+      }
+
       state = {
         ...DEFAULT_STATE,
         ...raw,
+        selectedDeity,
         customDeities: Array.isArray(raw.customDeities) ? raw.customDeities : [],
         plaqueOverrides: (raw.plaqueOverrides && typeof raw.plaqueOverrides === 'object' && !Array.isArray(raw.plaqueOverrides))
           ? raw.plaqueOverrides
-          : {}
+          : {},
+        incenseByDeity
       };
+      delete state.incense;
     }
   } catch (err) {
     console.error('[state] Failed to load state.json:', err.message);
-    state = { ...DEFAULT_STATE };
+    state = { ...DEFAULT_STATE, incenseByDeity: {} };
   }
 }
 
@@ -78,6 +104,8 @@ function saveState() {
 function buildPublicState() {
   return {
     ...state,
+    incenseByDeity: { ...state.incenseByDeity },
+    incense: getActiveIncense(state.selectedDeity),
     appVersion: APP_VERSION,
     repoUrl: updater.REPO_URL,
     serverNow: Date.now()
@@ -155,14 +183,14 @@ function sendBridgeCommand(payload, timeoutMs = 4000) {
   });
 }
 
-function createIncenseBundle() {
+function createIncenseBundle(deityId = state.selectedDeity) {
   const durationMinutes = Math.max(0.2, Number(state.burnDurationMinutes) || 60);
   const durationMs = Math.round(durationMinutes * 60 * 1000);
   return {
     active: true,
     litAt: Date.now(),
     durationMs,
-    deityId: state.selectedDeity,
+    deityId,
     sticks: [
       { xOffset: -14, angle: -0.068, lengthFactor: 0.96, seed: Math.floor(Math.random() * 10000) },
       { xOffset: 0, angle: 0.005, lengthFactor: 1.0, seed: Math.floor(Math.random() * 10000) },
@@ -311,7 +339,9 @@ function toggleShrineMode() {
 
 // --- System Tray ---
 function createTray() {
-  const icon = nativeImage.createFromPath(TRAY_ICON_PATH);
+  const icon = fs.existsSync(TRAY_ICON_PATH)
+    ? nativeImage.createFromBuffer(fs.readFileSync(TRAY_ICON_PATH))
+    : nativeImage.createEmpty();
   tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon);
   tray.setToolTip(`赛博电子神龛 v${APP_VERSION}（左键开关 / Ctrl+Alt+S）`);
 
@@ -402,23 +432,35 @@ ipcMain.handle('state:update', (_evt, patch = {}) => {
 });
 
 ipcMain.handle('incense:light', () => {
-  state.incense = createIncenseBundle();
+  const deityId = state.selectedDeity;
+  if (!state.incenseByDeity || typeof state.incenseByDeity !== 'object') {
+    state.incenseByDeity = {};
+  }
+  state.incenseByDeity[deityId] = createIncenseBundle(deityId);
   saveState();
   return buildPublicState();
 });
 
 ipcMain.handle('incense:clear', () => {
-  state.incense = null;
+  const deityId = state.selectedDeity;
+  if (state.incenseByDeity && state.incenseByDeity[deityId]) {
+    delete state.incenseByDeity[deityId];
+  }
   saveState();
   return buildPublicState();
 });
 
 ipcMain.handle('incense:fast-forward', (_evt, fraction = 0.2) => {
-  if (!state.incense || !state.incense.active) {
-    state.incense = createIncenseBundle();
+  const deityId = state.selectedDeity;
+  if (!state.incenseByDeity || typeof state.incenseByDeity !== 'object') {
+    state.incenseByDeity = {};
   }
-  const shiftMs = Math.round(state.incense.durationMs * Math.max(0.01, Math.min(1, Number(fraction) || 0.2)));
-  state.incense.litAt -= shiftMs;
+  if (!state.incenseByDeity[deityId] || !state.incenseByDeity[deityId].active) {
+    state.incenseByDeity[deityId] = createIncenseBundle(deityId);
+  }
+  const entry = state.incenseByDeity[deityId];
+  const shiftMs = Math.round(entry.durationMs * Math.max(0.01, Math.min(1, Number(fraction) || 0.2)));
+  entry.litAt -= shiftMs;
   saveState();
   return buildPublicState();
 });
@@ -538,6 +580,9 @@ ipcMain.handle('deity:delete-custom', (_evt, deityId) => {
   if (state.plaqueOverrides && state.plaqueOverrides[id]) {
     delete state.plaqueOverrides[id];
   }
+  if (state.incenseByDeity && state.incenseByDeity[id]) {
+    delete state.incenseByDeity[id];
+  }
   if (removed && typeof removed.assetPath === 'string' && removed.assetPath.startsWith('file:///')) {
     try {
       const localPath = decodeURIComponent(removed.assetPath.replace(/^file:\/\/\//, ''));
@@ -593,7 +638,28 @@ ipcMain.handle('app:check-update', async () => {
 });
 
 ipcMain.handle('app:apply-update', async () => {
+  if (app.isPackaged) {
+    let targetUrl = updater.RELEASES_PAGE;
+    try {
+      const info = await updater.checkForUpdates(APP_VERSION);
+      if (info && (info.downloadUrl || info.releaseUrl)) {
+        targetUrl = info.downloadUrl || info.releaseUrl;
+      }
+    } catch {}
+    await shell.openExternal(targetUrl);
+    return {
+      ok: true,
+      updated: false,
+      openedDownload: true,
+      releaseUrl: targetUrl,
+      message: '已在浏览器打开最新版 EXE 下载页，下载覆盖运行即可。'
+    };
+  }
+
   const res = await updater.applyOnlineUpdate(ROOT_DIR);
+  if (res && res.needsManualDownload && res.releaseUrl) {
+    try { await shell.openExternal(res.releaseUrl); } catch {}
+  }
   if (res && res.ok && res.updated) {
     setTimeout(async () => {
       app.isQuitting = true;

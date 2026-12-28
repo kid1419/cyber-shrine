@@ -1,7 +1,9 @@
 # Dependencies & build outputs
 node_modules/
+dist/
 desktop-bridge/bin/
 desktop-bridge/obj/
+desktop-bridge/publish/
 
 # Large unoptimized source artwork backups (kept locally only)
 assets/raw/
