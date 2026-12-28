@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFEAD6"/>
+      <stop offset="72%" stop-color="#FFD4B2"/>
+      <stop offset="100%" stop-color="#EFAE84"/>
+    </radialGradient>
+    <linearGradient id="hoodie" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#284374"/>
+      <stop offset="55%" stop-color="#1A2F56"/>
+      <stop offset="100%" stop-color="#101D38"/>
+    </linearGradient>
+    <linearGradient id="whale" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#89E2FF"/>
+      <stop offset="52%" stop-color="#419BF9"/>
+      <stop offset="100%" stop-color="#2260C4"/>
+    </linearGradient>
+    <linearGradient id="scroll" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF0"/>
+      <stop offset="100%" stop-color="#F2D8A0"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F6FF"/>
+      <stop offset="100%" stop-color="#84C0F5"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9C8E" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FF9C8E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="whaleGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Cute glowing sky-blue whale curving behind & beside him -->
+  <g filter="url(#whaleGlow)">
+    <g stroke="#3B1E14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Tail curving up on right -->
+      <path d="M366 308 C412 288 438 242 426 196 C410 202 396 218 394 234 C382 220 364 214 352 224 C368 244 374 268 352 286" fill="url(#whale)"/>
+      <!-- Main chubby whale buddy floating on left -->
+      <path d="M62 246 C58 206 90 182 126 190 C150 196 164 222 152 246 C140 270 96 286 72 266 C66 260 63 254 62 246 Z" fill="url(#whale)"/>
+      <!-- Whale belly -->
+      <path d="M74 252 C92 268 124 264 138 244" fill="none" stroke="#E0F7FF" stroke-width="9"/>
+      <!-- Whale tiny eye & joyful blush -->
+      <circle cx="94" cy="226" r="5" fill="#182C4C" stroke="none"/>
+      <circle cx="92.5" cy="224" r="1.8" fill="#FFFFFF" stroke="none"/>
+      <ellipse cx="106" cy="238" rx="6" ry="3.5" fill="#FF9EB5" stroke="none" opacity="0.8"/>
+      <!-- Tiny water spout hearts/drops -->
+      <path d="M104 184 C98 164 84 162 84 172" fill="none" stroke="#8CE4FF" stroke-width="5"/>
+      <path d="M110 184 C118 162 132 162 130 172" fill="none" stroke="#8CE4FF" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- Soft blue-gold cloud base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 444 C78 444 68 422 82 404 C92 392 110 392 122 398 C134 374 166 370 186 386 C206 370 236 372 256 382 C276 372 306 370 326 386 C346 370 378 374 390 398 C402 392 420 392 430 404 C444 422 434 444 412 444 C374 462 138 462 100 444 Z" fill="url(#cloud)"/>
+    <path d="M132 424 C150 410 172 414 180 426 M332 426 C340 414 362 410 380 424" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+
+  <!-- Minimalist navy hoodie body -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 318 C128 344 122 384 136 414 C176 432 336 432 376 414 C390 384 384 344 362 318 C334 296 178 296 150 318 Z" fill="url(#hoodie)"/>
+    <!-- Hoodie collar & drawstrings -->
+    <path d="M198 304 C216 332 296 332 314 304" fill="#284374"/>
+    <path d="M236 322 L232 362 M276 322 L280 362" stroke="#FFD678" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="232" cy="364" r="4" fill="#FFD678" stroke="none"/>
+    <circle cx="280" cy="364" r="4" fill="#FFD678" stroke="none"/>
+    <!-- Sleeves -->
+    <path d="M158 320 C128 338 118 370 140 390 C160 400 186 392 198 370" fill="url(#hoodie)"/>
+    <path d="M354 320 C384 338 394 370 372 390 C352 400 326 392 314 370" fill="url(#hoodie)"/>
+  </g>
+
+  <!-- Ears -->
+  <g stroke="#3B1E14" stroke-width="7">
+    <ellipse cx="154" cy="216" rx="19" ry="24" fill="url(#skin)"/>
+    <ellipse cx="358" cy="216" rx="19" ry="24" fill="url(#skin)"/>
+  </g>
+
+  <!-- Head -->
+  <path d="M162 204 C162 134 204 106 256 106 C308 106 350 134 350 204 C350 272 312 308 256 308 C200 308 162 272 162 204 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Neat gentle short hair -->
+  <path d="M156 196 C150 128 192 92 256 90 C320 92 362 128 356 196 C348 162 326 146 296 150 C272 152 256 142 238 150 C206 164 176 152 156 196 Z" fill="#23262E" stroke="#3B1E14" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M204 122 C230 108 260 108 286 116" fill="none" stroke="#535D72" stroke-width="5.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="196" cy="246" rx="22" ry="12" fill="url(#blush)"/>
+  <ellipse cx="316" cy="246" rx="22" ry="12" fill="url(#blush)"/>
+
+  <!-- Calm friendly eyes -->
+  <circle cx="216" cy="218" r="10.5" fill="#231D1A"/>
+  <circle cx="212.5" cy="214.5" r="3.6" fill="#FFFFFF"/>
+  <circle cx="296" cy="218" r="10.5" fill="#231D1A"/>
+  <circle cx="292.5" cy="214.5" r="3.6" fill="#FFFFFF"/>
+
+  <!-- Thin round metal-framed glasses -->
+  <g fill="rgba(220,242,255,0.22)" stroke="#C7D2E2" stroke-width="5.5">
+    <circle cx="216" cy="218" r="32"/>
+    <circle cx="296" cy="218" r="32"/>
+  </g>
+  <g fill="none" stroke="#3B1E14" stroke-width="2.5">
+    <circle cx="216" cy="218" r="32"/>
+    <circle cx="296" cy="218" r="32"/>
+    <path d="M248 214 Q256 208 264 214" stroke="#4D5A70" stroke-width="4.5"/>
+    <line x1="184" y1="214" x2="162" y2="210" stroke="#4D5A70" stroke-width="4"/>
+    <line x1="328" y1="214" x2="350" y2="210" stroke="#4D5A70" stroke-width="4"/>
+  </g>
+  <!-- Soft glass glint -->
+  <line x1="198" y1="202" x2="212" y2="216" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+  <line x1="278" y1="202" x2="292" y2="216" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Calm gentle smile -->
+  <path d="M236 266 C246 277 266 277 276 266" fill="none" stroke="#3B1E14" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Glowing open-source scroll held in front -->
+  <g transform="translate(256 382)" filter="url(#whaleGlow)">
+    <g stroke="#3B1E14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-72" y="-22" width="144" height="44" rx="8" fill="url(#scroll)"/>
+      <!-- Rolled wooden end caps -->
+      <rect x="-86" y="-28" width="18" height="56" rx="7" fill="#D49A3E"/>
+      <rect x="68" y="-28" width="18" height="56" rx="7" fill="#D49A3E"/>
+      <!-- Stylized code/rune lines -->
+      <path d="M-44 -4 L-26 -4 M-14 -4 L18 -4 M30 -4 L46 -4 M-44 10 L-8 10 M4 10 L42 10" stroke="#419BF9" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <!-- Cute hands holding scroll -->
+    <g stroke="#3B1E14" stroke-width="6">
+      <circle cx="-74" cy="2" r="16" fill="url(#skin)"/>
+      <circle cx="74" cy="2" r="16" fill="url(#skin)"/>
+    </g>
+  </g>
+
+  <!-- Sparkle dots -->
+  <g fill="#B3ECFF" stroke="#2260C4" stroke-width="2">
+    <path d="M388 128 L392 138 L402 142 L392 146 L388 156 L384 146 L374 142 L384 138 Z"/>
+    <path d="M126 116 L129 124 L137 127 L129 130 L126 138 L123 130 L115 127 L123 124 Z"/>
+  </g>
+</svg>

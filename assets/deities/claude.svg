@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF2E5"/>
+      <stop offset="72%" stop-color="#FFD8BA"/>
+      <stop offset="100%" stop-color="#F0B58E"/>
+    </radialGradient>
+    <linearGradient id="terracotta" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E67E51"/>
+      <stop offset="55%" stop-color="#CC5F35"/>
+      <stop offset="100%" stop-color="#91391B"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF2"/>
+      <stop offset="100%" stop-color="#F2DFC4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2BA"/>
+      <stop offset="50%" stop-color="#FFBE55"/>
+      <stop offset="100%" stop-color="#C96F1A"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7EA"/>
+      <stop offset="100%" stop-color="#F2C69E"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9675" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FF9675" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="warmGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Warm radiating starburst halo behind head (Claude warm amber signature) -->
+  <g transform="translate(256 176)" filter="url(#warmGlow)" opacity="0.92">
+    <g stroke="#E07544" stroke-width="11" stroke-linecap="round">
+      <line x1="0" y1="-132" x2="0" y2="-86"/>
+      <line x1="0" y1="-126" x2="0" y2="-86" transform="rotate(30)"/>
+      <line x1="0" y1="-136" x2="0" y2="-86" transform="rotate(60)"/>
+      <line x1="0" y1="-124" x2="0" y2="-86" transform="rotate(90)"/>
+      <line x1="0" y1="-134" x2="0" y2="-86" transform="rotate(120)"/>
+      <line x1="0" y1="-126" x2="0" y2="-86" transform="rotate(150)"/>
+      <line x1="0" y1="-134" x2="0" y2="-86" transform="rotate(210)"/>
+      <line x1="0" y1="-126" x2="0" y2="-86" transform="rotate(240)"/>
+      <line x1="0" y1="-136" x2="0" y2="-86" transform="rotate(270)"/>
+      <line x1="0" y1="-126" x2="0" y2="-86" transform="rotate(300)"/>
+      <line x1="0" y1="-132" x2="0" y2="-86" transform="rotate(330)"/>
+    </g>
+    <g stroke="#FFCB78" stroke-width="5" stroke-linecap="round">
+      <line x1="0" y1="-128" x2="0" y2="-92"/>
+      <line x1="0" y1="-132" x2="0" y2="-92" transform="rotate(60)"/>
+      <line x1="0" y1="-130" x2="0" y2="-92" transform="rotate(120)"/>
+      <line x1="0" y1="-130" x2="0" y2="-92" transform="rotate(240)"/>
+      <line x1="0" y1="-132" x2="0" y2="-92" transform="rotate(300)"/>
+    </g>
+  </g>
+
+  <!-- Floating cute steaming coffee cup on right -->
+  <g transform="translate(414 234) rotate(8)" filter="url(#warmGlow)">
+    <!-- Steam wisps -->
+    <path d="M-12 -32 C-18 -46 -4 -52 -10 -66 M6 -34 C0 -48 14 -54 8 -68" fill="none" stroke="#FFF8EB" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+    <g stroke="#3B1E14" stroke-width="5.5" stroke-linejoin="round">
+      <!-- Handle -->
+      <path d="M22 -14 C40 -14 40 16 20 18" fill="none" stroke-width="7"/>
+      <path d="M22 -14 C36 -14 36 14 20 16" fill="none" stroke="url(#cream)" stroke-width="3.5"/>
+      <!-- Cup -->
+      <path d="M-24 -22 L24 -22 L20 16 C18 28 -18 28 -20 16 Z" fill="url(#cream)"/>
+      <!-- Coffee rim -->
+      <ellipse cx="0" cy="-22" rx="24" ry="7" fill="#6F3E21"/>
+      <!-- Terracotta stripe -->
+      <path d="M-22 -2 Q0 5 22 -2" fill="none" stroke="#CC5F35" stroke-width="5.5"/>
+    </g>
+  </g>
+
+  <!-- Soft amber-cream cloud base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M98 444 C76 444 68 422 82 404 C92 392 110 392 122 398 C134 374 166 370 186 386 C206 370 236 372 256 382 C276 372 306 370 326 386 C346 370 378 374 390 398 C402 392 420 392 430 404 C444 422 434 444 412 444 C374 462 138 462 98 444 Z" fill="url(#cloud)"/>
+    <path d="M132 424 C150 410 172 414 180 426 M332 426 C340 414 362 410 380 424" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+
+  <!-- Warm terracotta & ivory scholar robes -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 318 C126 346 122 384 136 414 C176 432 336 432 376 414 C390 384 386 346 362 318 C334 294 178 294 150 318 Z" fill="url(#terracotta)"/>
+    <!-- Ivory scholar inner robe & collar -->
+    <path d="M204 300 L256 382 L308 300 Z" fill="url(#cream)"/>
+    <path d="M204 300 L256 382 L308 300" fill="none" stroke="url(#gold)" stroke-width="10"/>
+    <!-- Sleeves -->
+    <path d="M158 320 C124 342 118 378 142 396 C164 406 188 394 200 374" fill="url(#terracotta)"/>
+    <path d="M354 320 C388 342 394 378 370 396 C348 406 324 394 312 374" fill="url(#terracotta)"/>
+  </g>
+
+  <!-- Fluffy cream back hair -->
+  <path d="M148 214 C144 260 156 294 184 306 L328 306 C356 294 368 260 364 214 C358 142 314 114 256 114 C198 114 154 142 148 214 Z" fill="#F5DFC6" stroke="#3B1E14" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Head -->
+  <path d="M164 214 C164 148 204 126 256 126 C308 126 348 148 348 214 C348 276 312 308 256 308 C200 308 164 276 164 214 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Soft cream-warm hair bangs -->
+  <path d="M160 198 C164 140 202 114 256 114 C310 114 348 140 352 198 C332 164 308 154 282 164 C266 152 246 152 230 164 C204 154 180 164 160 198 Z" fill="#F5DFC6" stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Terracotta starburst headpiece ornament -->
+  <g transform="translate(256 126)" stroke="#3B1E14" stroke-width="5">
+    <circle cx="0" cy="0" r="18" fill="url(#terracotta)"/>
+    <path d="M0 -11 L3 -3 L11 0 L3 3 L0 11 L-3 3 L-11 0 L-3 -3 Z" fill="#FFF3C8" stroke="none"/>
+  </g>
+
+  <!-- Cheeks -->
+  <ellipse cx="198" cy="244" rx="22" ry="12" fill="url(#blush)"/>
+  <ellipse cx="314" cy="244" rx="22" ry="12" fill="url(#blush)"/>
+
+  <!-- Warm amber expressive eyes -->
+  <circle cx="216" cy="224" r="11.5" fill="#4A2714"/>
+  <circle cx="216" cy="226" r="7" fill="#B55A2A"/>
+  <circle cx="212" cy="220" r="4" fill="#FFFFFF"/>
+  <circle cx="296" cy="224" r="11.5" fill="#4A2714"/>
+  <circle cx="296" cy="226" r="7" fill="#B55A2A"/>
+  <circle cx="292" cy="220" r="4" fill="#FFFFFF"/>
+
+  <!-- Warm scholarly smile -->
+  <path d="M236 264 C246 277 266 277 276 264" fill="none" stroke="#3B1E14" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Open glowing antique book held in front -->
+  <g transform="translate(256 376)" filter="url(#warmGlow)">
+    <g stroke="#3B1E14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Leather cover -->
+      <path d="M-84 -24 L0 -10 L84 -24 L80 34 L0 48 L-80 34 Z" fill="#91391B"/>
+      <!-- Left & right pages -->
+      <path d="M-74 -30 Q-36 -38 0 -14 L0 36 Q-36 16 -70 24 Z" fill="url(#cream)"/>
+      <path d="M74 -30 Q36 -38 0 -14 L0 36 Q36 16 70 24 Z" fill="url(#cream)"/>
+      <!-- Text lines -->
+      <path d="M-58 -12 L-16 -4 M-56 2 L-16 10 M16 -4 L58 -12 M16 10 L56 2" stroke="#D18A5A" stroke-width="4"/>
+    </g>
+    <!-- Cute hands holding book -->
+    <g stroke="#3B1E14" stroke-width="6">
+      <circle cx="-74" cy="4" r="16" fill="url(#skin)"/>
+      <circle cx="74" cy="4" r="16" fill="url(#skin)"/>
+    </g>
+  </g>
+
+  <!-- Floating golden sparkles -->
+  <g fill="#FFF0C4" stroke="#CC5F35" stroke-width="2">
+    <path d="M98 214 L103 226 L115 231 L103 236 L98 248 L93 236 L81 231 L93 226 Z"/>
+    <path d="M126 154 L129 162 L137 165 L129 168 L126 176 L123 168 L115 165 L123 162 Z"/>
+  </g>
+</svg>

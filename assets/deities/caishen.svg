@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFE6CC"/>
+      <stop offset="72%" stop-color="#FFD0A6"/>
+      <stop offset="100%" stop-color="#F2B182"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E53935"/>
+      <stop offset="55%" stop-color="#C62828"/>
+      <stop offset="100%" stop-color="#8E1616"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="38%" stop-color="#FFD24C"/>
+      <stop offset="78%" stop-color="#E5A21F"/>
+      <stop offset="100%" stop-color="#B8730B"/>
+    </linearGradient>
+    <linearGradient id="goldV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5BA"/>
+      <stop offset="45%" stop-color="#FFD147"/>
+      <stop offset="100%" stop-color="#D48814"/>
+    </linearGradient>
+    <linearGradient id="hatRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0473E"/>
+      <stop offset="100%" stop-color="#A81818"/>
+    </linearGradient>
+    <linearGradient id="beard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8DFD5"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8A80" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8A80" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Floating coins -->
+  <g filter="url(#softGlow)">
+    <g transform="translate(86 196) rotate(-14)">
+      <circle r="24" fill="url(#gold)" stroke="#3B1E14" stroke-width="5.5"/>
+      <circle r="17" fill="none" stroke="#B8730B" stroke-width="2.5"/>
+      <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#FFF7D4" stroke="#3B1E14" stroke-width="4"/>
+    </g>
+    <g transform="translate(428 206) rotate(16)">
+      <circle r="22" fill="url(#gold)" stroke="#3B1E14" stroke-width="5.5"/>
+      <circle r="15" fill="none" stroke="#B8730B" stroke-width="2.5"/>
+      <rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="#FFF7D4" stroke="#3B1E14" stroke-width="4"/>
+    </g>
+    <g transform="translate(114 130) rotate(18)">
+      <circle r="14" fill="url(#gold)" stroke="#3B1E14" stroke-width="4.5"/>
+      <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFF7D4" stroke="#3B1E14" stroke-width="3"/>
+    </g>
+    <g transform="translate(402 132) rotate(-12)">
+      <circle r="13" fill="url(#gold)" stroke="#3B1E14" stroke-width="4.5"/>
+      <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFF7D4" stroke="#3B1E14" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Golden cloud base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M98 446 C76 446 66 426 78 408 C86 396 104 394 118 400 C126 378 156 370 178 386 C198 370 232 372 256 382 C280 372 314 370 334 386 C356 370 386 378 394 400 C408 394 426 396 434 408 C446 426 436 446 414 446 C380 462 132 462 98 446 Z" fill="url(#goldV)"/>
+    <path d="M128 424 C144 410 166 414 172 428 M340 428 C348 414 370 410 386 424 M218 438 C240 428 272 428 294 438" fill="none" stroke="#FFF2B8" stroke-width="5"/>
+  </g>
+
+  <!-- Hat wings (behind head) -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M172 134 C124 128 78 106 58 118 C48 125 50 144 68 152 C92 162 136 154 174 152 Z" fill="url(#gold)"/>
+    <path d="M340 134 C388 128 434 106 454 118 C464 125 462 144 444 152 C420 162 376 154 338 152 Z" fill="url(#gold)"/>
+    <path d="M76 135 C106 130 134 138 158 140 M436 135 C406 130 378 138 354 140" fill="none" stroke="#9A5B08" stroke-width="4"/>
+  </g>
+
+  <!-- Robe body -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M148 318 C126 340 116 378 128 412 C170 434 342 434 384 412 C396 378 386 340 364 318 C332 292 180 292 148 318 Z" fill="url(#robe)"/>
+    <!-- Gold collar & front trim -->
+    <path d="M188 300 C210 340 232 362 256 374 C280 362 302 340 324 300" fill="none" stroke="url(#gold)" stroke-width="16"/>
+    <path d="M188 300 C210 340 232 362 256 374 C280 362 302 340 324 300" fill="none" stroke="#3B1E14" stroke-width="5"/>
+    <!-- Subtle robe cloud pattern -->
+    <path d="M168 384 C178 372 198 374 202 388 M310 388 C314 374 334 372 344 384" fill="none" stroke="#F6C85A" stroke-width="4.5" opacity="0.8"/>
+    <!-- Sleeves -->
+    <path d="M156 312 C122 330 112 366 134 388 C154 402 186 394 200 374" fill="url(#robe)"/>
+    <path d="M356 312 C390 330 400 366 378 388 C358 402 326 394 312 374" fill="url(#robe)"/>
+    <!-- Gold cuffs -->
+    <path d="M142 368 C154 386 178 388 194 374" fill="none" stroke="url(#gold)" stroke-width="12"/>
+    <path d="M370 368 C358 386 334 388 318 374" fill="none" stroke="url(#gold)" stroke-width="12"/>
+  </g>
+
+  <!-- Ears -->
+  <g stroke="#3B1E14" stroke-width="7">
+    <ellipse cx="152" cy="222" rx="22" ry="26" fill="url(#skin)"/>
+    <ellipse cx="360" cy="222" rx="22" ry="26" fill="url(#skin)"/>
+    <ellipse cx="154" cy="236" rx="10" ry="11" fill="#F2B182" stroke-width="0"/>
+    <ellipse cx="358" cy="236" rx="10" ry="11" fill="#F2B182" stroke-width="0"/>
+  </g>
+
+  <!-- Head -->
+  <path d="M158 214 C158 148 202 126 256 126 C310 126 354 148 354 214 C354 278 314 314 256 314 C198 314 158 278 158 214 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="196" cy="240" rx="26" ry="15" fill="url(#blush)"/>
+  <ellipse cx="316" cy="240" rx="26" ry="15" fill="url(#blush)"/>
+
+  <!-- Official Hat -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M154 166 C154 106 196 74 256 74 C316 74 358 106 358 166 C334 152 178 152 154 166 Z" fill="url(#hatRed)"/>
+    <path d="M152 162 C202 146 310 146 360 162 L356 184 C308 168 204 168 156 184 Z" fill="url(#gold)"/>
+    <!-- Center jewel ornament -->
+    <circle cx="256" cy="144" r="22" fill="url(#gold)"/>
+    <circle cx="256" cy="144" r="11" fill="#F0473E" stroke="#3B1E14" stroke-width="4.5"/>
+    <circle cx="252" cy="140" r="3.5" fill="#FFFFFF" stroke="none"/>
+    <!-- Top finial -->
+    <path d="M238 76 C244 58 268 58 274 76" fill="url(#gold)"/>
+    <circle cx="256" cy="54" r="14" fill="url(#gold)"/>
+    <circle cx="252" cy="50" r="4" fill="#FFFBE0" stroke="none"/>
+    <!-- Hat highlight -->
+    <path d="M196 112 C210 96 226 90 242 88" fill="none" stroke="#FF8F86" stroke-width="6" opacity="0.65"/>
+  </g>
+
+  <!-- Expressive eyebrows (white fluffy) -->
+  <g stroke="#3B1E14" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M188 198 C200 184 222 184 234 196 C224 202 204 204 188 198 Z" fill="url(#beard)"/>
+    <path d="M324 198 C312 184 290 184 278 196 C288 202 308 204 324 198 Z" fill="url(#beard)"/>
+  </g>
+
+  <!-- Happy crescent eyes -->
+  <path d="M196 224 C206 208 224 208 232 224" fill="none" stroke="#3B1E14" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M280 224 C288 208 306 208 316 224" fill="none" stroke="#3B1E14" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <ellipse cx="256" cy="236" rx="13" ry="10" fill="#F6B087" stroke="#3B1E14" stroke-width="5"/>
+  <circle cx="252" cy="233" r="3.2" fill="#FFF2E6"/>
+
+  <!-- Fluffy white beard & mustache -->
+  <g stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M198 274 C194 316 222 338 256 346 C290 338 318 316 314 274 C296 292 216 292 198 274 Z" fill="url(#beard)"/>
+    <!-- Smile peeking under mustache -->
+    <path d="M236 266 C244 279 268 279 276 266" fill="#C62828" stroke="#3B1E14" stroke-width="5"/>
+    <!-- Big joyful mustache -->
+    <path d="M256 248 C236 246 212 248 196 264 C188 272 194 282 208 278 C228 272 244 264 256 258 C268 264 284 272 304 278 C318 282 324 272 316 264 C300 248 276 246 256 248 Z" fill="url(#beard)"/>
+  </g>
+
+  <!-- Giant glowing Gold Ingot (元宝) held in front -->
+  <g transform="translate(256 376)" filter="url(#softGlow)">
+    <g stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Top dome -->
+      <ellipse cx="0" cy="-24" rx="46" ry="26" fill="url(#gold)"/>
+      <path d="M-24 -32 C-12 -44 12 -44 24 -32" fill="none" stroke="#FFFBE0" stroke-width="5" opacity="0.9"/>
+      <!-- Boat body -->
+      <path d="M-92 -28 C-66 -4 -30 4 0 4 C30 4 66 -4 92 -28 C98 -10 86 24 58 34 C28 44 -28 44 -58 34 C-86 24 -98 -10 -92 -28 Z" fill="url(#goldV)"/>
+      <!-- Inner shine rim -->
+      <path d="M-74 -14 C-48 8 -18 14 0 14 C18 14 48 8 74 -14" fill="none" stroke="#FFF4B8" stroke-width="5" opacity="0.85"/>
+    </g>
+    <!-- Cute hands hugging ingot -->
+    <g stroke="#3B1E14" stroke-width="6" stroke-linecap="round">
+      <circle cx="-78" cy="2" r="18" fill="url(#skin)"/>
+      <circle cx="78" cy="2" r="18" fill="url(#skin)"/>
+      <path d="M-70 -2 L-64 6 M70 -2 L64 6" fill="none" stroke="#B7714B" stroke-width="3.5"/>
+    </g>
+  </g>
+
+  <!-- Sparkle stars -->
+  <g fill="#FFF5B8" stroke="#D48814" stroke-width="2">
+    <path d="M168 332 L173 344 L185 349 L173 354 L168 366 L163 354 L151 349 L163 344 Z"/>
+    <path d="M346 322 L350 332 L360 336 L350 340 L346 350 L342 340 L332 336 L342 332 Z"/>
+    <path d="M256 312 L259 320 L267 323 L259 326 L256 334 L253 326 L245 323 L253 320 Z"/>
+  </g>
+</svg>

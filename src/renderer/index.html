@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>赛博电子神龛</title>
+  <link rel="stylesheet" href="lucian-ui.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle translucent focus vignette (keeps Wallpaper Engine fully visible!) -->
+  <div id="vignette" class="vignette"></div>
+
+  <!-- Layer 1: WebGL2 Volumetric God Rays & Sacred Shockwave Ring (behind shrine) -->
+  <canvas id="vfx-back" class="fullscreen-canvas vfx-back"></canvas>
+
+  <!-- Center 88%-Height 3D Parallax Shrine Stage -->
+  <main id="stage" class="stage">
+    <div id="shrine-scene" class="shrine-scene">
+
+      <!-- Layer 2: High-res Guochao Medallion Backdrop (far parallax layer) -->
+      <div id="backdrop-panel" class="backdrop-panel" aria-hidden="true">
+        <div class="backdrop-glow"></div>
+        <img src="../../assets/scene/backdrop.png" class="backdrop-img" alt="" draggable="false" />
+      </div>
+
+      <!-- Layer 3: High-res Shrine Structure (mid anchor layer) -->
+      <div id="shrine-body" class="shrine-body">
+        <img src="../../assets/scene/shrine_frame.png" class="shrine-frame-img" alt="神龛" draggable="false" />
+
+        <!-- Dynamic Calligraphy Plaque overlaid dead-center inside painted plaque -->
+        <button id="shrine-plaque" class="shrine-plaque" title="点击切换供奉神像">
+          <span id="plaque-text">八方来财</span>
+        </button>
+
+        <!-- Inner Sanctuary Alcove (locked flush to shrine body; deity shifts inside for hollow diorama depth) -->
+        <div class="alcove" id="alcove">
+          <div class="alcove-glow" id="alcove-glow"></div>
+          <div class="deity-wrap" id="deity-wrap">
+            <img id="deity-img" class="deity-img" src="../../assets/deities/caishen.png" alt="财神" draggable="false" />
+          </div>
+        </div>
+
+        <!-- Door-Seam Golden Light Flare (blasts right before doors swing apart!) -->
+        <div id="door-seam-glow" class="door-seam-glow" aria-hidden="true"></div>
+
+        <!-- 6-Sided Solid 3D Palace Double Doors (carved fronts + rosewood interior backs + 4 wood thickness slabs) -->
+        <div class="doors-stage" id="doors-stage">
+          <div class="door door-left" id="door-left">
+            <div class="door-face door-front">
+              <img src="../../assets/scene/shrine_door_left.png" class="door-img" alt="" draggable="false" />
+              <div class="door-lighting"></div>
+            </div>
+            <div class="door-face door-back">
+              <img src="../../assets/scene/shrine_door_back_left.png" class="door-img" alt="" draggable="false" />
+            </div>
+            <div class="door-edge door-edge-inner" aria-hidden="true">
+              <span class="door-lock-plate"></span>
+            </div>
+            <div class="door-edge door-edge-outer" aria-hidden="true"></div>
+            <div class="door-edge-h door-edge-top" aria-hidden="true"></div>
+            <div class="door-edge-h door-edge-bottom" aria-hidden="true"></div>
+          </div>
+          <div class="door door-right" id="door-right">
+            <div class="door-face door-front">
+              <img src="../../assets/scene/shrine_door_right.png" class="door-img" alt="" draggable="false" />
+              <div class="door-lighting"></div>
+            </div>
+            <div class="door-face door-back">
+              <img src="../../assets/scene/shrine_door_back_right.png" class="door-img" alt="" draggable="false" />
+            </div>
+            <div class="door-edge door-edge-inner" aria-hidden="true">
+              <span class="door-lock-plate"></span>
+            </div>
+            <div class="door-edge door-edge-outer" aria-hidden="true"></div>
+            <div class="door-edge-h door-edge-top" aria-hidden="true"></div>
+            <div class="door-edge-h door-edge-bottom" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Giant Screen-Hugging Foreground Bronze Censer (upper portion emerging from bottom monitor edge) -->
+  <div id="foreground-altar" class="foreground-altar" aria-hidden="true">
+    <img id="censer-back" src="../../assets/scene/censer_back.png" class="fg-censer-layer censer-back" alt="" draggable="false" />
+    <canvas id="incense-canvas" class="incense-canvas"></canvas>
+    <img id="censer-front" src="../../assets/scene/censer_front.png" class="fg-censer-layer censer-front" alt="" draggable="false" />
+  </div>
+
+  <!-- Distant Right-Side Clickable Altar Props: Incense Canister + Crescent Moon Blocks (掷筊) -->
+  <div id="incense-station" class="incense-station">
+    <button id="incense-pack" class="incense-pack" title="点击请香（一炷三支）">
+      <div class="pack-shadow" aria-hidden="true"></div>
+      <img src="../../assets/scene/incense_pack.png" class="pack-img" alt="檀香" draggable="false" />
+      <span class="ux u001-pack-pill">点击请香</span>
+    </button>
+    <button id="jiaobei-prop" class="jiaobei-prop" type="button" title="点击掷筊问事（圣杯 / 笑杯 / 阴杯）">
+      <div class="pack-shadow jiaobei-shadow" aria-hidden="true"></div>
+      <canvas id="jiaobei-prop-canvas" class="jiaobei-prop-canvas" aria-hidden="true"></canvas>
+      <span class="ux u001-pack-pill">点击掷筊</span>
+    </button>
+  </div>
+
+  <!-- Layer 5: WebGL2 Navier-Stokes GPU Fluid Smoke (true transparent alpha over Wallpaper Engine!) -->
+  <canvas id="fluid-canvas" class="fullscreen-canvas fluid-canvas"></canvas>
+
+  <!-- Layer 6: WebGL2 Volumetric Perlin-Noise Sacred Fire + Object-Pooled Sparks & Golden Dust -->
+  <canvas id="vfx-front" class="fullscreen-canvas vfx-front"></canvas>
+
+  <!-- Layer 7: Minimalist Lucian UX/UI Liquid Glass Controls -->
+  <header id="hud-top" class="hud hud-top">
+    <div class="ux u001">
+      <div class="u001-mag">
+        <button id="btn-deities" class="u001-btn" type="button" title="切换神像">
+          <span class="u001-sheen" aria-hidden="true"></span>
+          <span class="u001-txt">
+            <span class="u001-btn-dot" aria-hidden="true"></span>请神切换
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="ux u001">
+      <div class="u001-mag">
+        <button id="btn-settings" class="u001-btn" type="button" title="设置">
+          <span class="u001-sheen" aria-hidden="true"></span>
+          <span class="u001-txt">
+            <svg class="u001-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>设置
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="ux u001 u001-icon">
+      <div class="u001-mag">
+        <button id="btn-sound" class="u001-btn" type="button" title="音效开关" aria-label="音效开关">
+          <span class="u001-sheen" aria-hidden="true"></span>
+          <span class="u001-txt" id="btn-sound-icon">
+            <svg class="u001-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="ux u001 u001-danger">
+      <div class="u001-mag">
+        <button id="btn-close" class="u001-btn" type="button" title="关闭并恢复桌面 (Esc)">
+          <span class="u001-sheen" aria-hidden="true"></span>
+          <span class="u001-txt">关闭恢复桌面
+            <svg class="u001-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="blessing-banner" class="blessing-banner" aria-live="polite">
+    <span id="blessing-text"></span>
+  </div>
+
+  <footer id="hud-bottom" class="hud hud-bottom">
+    <div class="ux u001-status" id="incense-status">
+      点击右侧香筒请香（一炷三支）
+    </div>
+  </footer>
+
+  <!-- Slide-out Deity Picker Drawer -->
+  <aside id="drawer-deities" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>请神切换</h2>
+      <button class="drawer-close" data-close-drawer="drawer-deities" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div id="deity-grid" class="deity-grid"></div>
+      <section id="deity-binding-panel" class="setting-group binding-panel">
+        <div class="binding-header">
+          <h3>当前绑定 · <strong id="binding-deity-label">财神</strong></h3>
+          <button id="btn-reset-binding" class="binding-link" type="button" hidden>恢复默认</button>
+          <button id="btn-delete-custom" class="binding-link binding-link-danger" type="button" hidden>删除神像</button>
+        </div>
+        <label id="binding-name-row" class="binding-field" hidden>
+          <span>神像名称</span>
+          <input id="input-binding-name" type="text" maxlength="12" placeholder="自定义神像名称" />
+        </label>
+        <label class="binding-field">
+          <span>绑定牌匾</span>
+          <input id="input-binding-plaque" type="text" maxlength="8" placeholder="推荐 2–6 字，如：八方来财" />
+        </label>
+        <div class="ux u009">
+          <button id="btn-save-binding" class="u009-btn u009-compact" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="保存牌匾绑定"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+      <div class="ux u009">
+        <button id="btn-import-custom" class="u009-btn" type="button">
+          <span class="u009-fill" aria-hidden="true"></span>
+          <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="上传新神像（自定义名称与牌匾）"></span></span>
+          <span class="u009-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-out Settings Drawer -->
+  <aside id="drawer-settings" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>神龛设置</h2>
+      <button class="drawer-close" data-close-drawer="drawer-settings" aria-label="关闭">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body settings-body">
+      <section class="setting-group">
+        <h3>烧香时长（拟真离线计时）</h3>
+        <div class="ux u039" id="duration-presets">
+          <div class="u039-tabs" role="tablist" aria-label="烧香时长预设">
+            <span class="u039-pill" aria-hidden="true"></span>
+            <button class="u039-tab" type="button" role="tab" data-min="1" aria-selected="false">1分</button>
+            <button class="u039-tab" type="button" role="tab" data-min="30" aria-selected="false">30分</button>
+            <button class="u039-tab" type="button" role="tab" data-min="60" aria-selected="false">1时</button>
+            <button class="u039-tab" type="button" role="tab" data-min="120" aria-selected="false">2时</button>
+            <button class="u039-tab" type="button" role="tab" data-min="720" aria-selected="false">12时</button>
+            <button class="u039-tab" type="button" role="tab" data-min="1440" aria-selected="false">24时</button>
+          </div>
+        </div>
+        <label class="inline-field">
+          <span>自定义分钟：</span>
+          <input id="input-burn-min" type="number" min="0.5" max="10080" step="1" />
+        </label>
+        <div class="tool-row">
+          <div class="ux u009 u009-inline">
+            <button id="btn-fast-forward" class="u009-btn u009-compact" type="button">
+              <span class="u009-fill" aria-hidden="true"></span>
+              <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="快进 +20%"></span></span>
+              <span class="u009-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </button>
+          </div>
+          <div class="ux u009 u009-inline" style="flex:0 0 98px">
+            <button id="btn-clear-incense" class="u009-btn u009-compact u009-subtle" type="button">
+              <span class="u009-fill" aria-hidden="true"></span>
+              <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="清灰"></span></span>
+              <span class="u009-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>音效与特效</h3>
+        <div class="switch-row">
+          <span id="lbl-high-vfx">高燃特效（WebGL 流体与圣光）</span>
+          <div class="ux u013" data-setting="highVfx">
+            <button class="u013-sw" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-high-vfx">
+              <span class="u013-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <span id="lbl-sound">开启仪式音效</span>
+          <div class="ux u013" data-setting="soundEnabled">
+            <button class="u013-sw" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-sound">
+              <span class="u013-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="ux u017" id="volume-slider" style="--v:.7">
+          <div class="u017-head"><b>仪式音量</b><span class="u017-label-val">70%</span></div>
+          <div class="u017-track">
+            <span class="u017-fill" aria-hidden="true"></span>
+            <span class="u017-bub" aria-hidden="true"><span class="u017-val">70%</span></span>
+            <span class="u017-thumb" role="slider" tabindex="0" aria-label="仪式音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-valuetext="70%"></span>
+          </div>
+          <div class="u017-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>Wallpaper Engine 桌面清场</h3>
+        <div class="switch-row">
+          <span id="lbl-hide-icons">隐藏桌面图标</span>
+          <div class="ux u013" data-setting="hideIcons">
+            <button class="u013-sw" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-hide-icons">
+              <span class="u013-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <span id="lbl-hide-taskbar">隐藏任务栏</span>
+          <div class="ux u013" data-setting="hideTaskbar">
+            <button class="u013-sw" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-hide-taskbar">
+              <span class="u013-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="switch-row">
+          <span id="lbl-hide-windows">最小化其他窗口</span>
+          <div class="ux u013" data-setting="hideWindows">
+            <button class="u013-sw" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-hide-windows">
+              <span class="u013-knob" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path class="u013-x" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/><path class="u013-v" d="M5.5 12.5l4.5 4.5 8.5-9"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+        <p class="setting-note">
+          快捷开关：左键点击系统托盘图标，或按 <code>Ctrl + Alt + S</code> / <code>Esc</code>。<br/>
+          不会隐藏动态壁纸层，退出时自动恢复所有图标、任务栏和窗口。
+        </p>
+      </section>
+
+      <section class="setting-group update-group" id="update-group">
+        <div class="update-header">
+          <h3>版本与线上更新</h3>
+          <strong id="app-version-badge" class="version-pill">v1.0.0</strong>
+        </div>
+        <div id="update-status-text" class="update-status">点击检查 GitHub 线上新版本</div>
+        <div id="update-notes-box" class="update-notes" hidden></div>
+        <div class="tool-row">
+          <div class="ux u009 u009-inline">
+            <button id="btn-check-update" class="u009-btn u009-compact" type="button">
+              <span class="u009-fill" aria-hidden="true"></span>
+              <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="检查更新"></span></span>
+              <span class="u009-orb" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>
+              </span>
+            </button>
+          </div>
+          <button id="btn-open-github" class="binding-link update-gh-link" type="button">GitHub</button>
+        </div>
+        <div class="ux u009" id="apply-update-wrap" hidden>
+          <button id="btn-apply-update" class="u009-btn u009-compact" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="一键线上更新并重启"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <div class="ux u009">
+          <button id="btn-emergency-restore" class="u009-btn u009-danger" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="紧急恢复桌面（强制显示图标/任务栏）"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Jiaobei (掷筊) Interactive 3D Divination Modal -->
+  <div id="jiaobei-modal" class="jiaobei-modal" aria-hidden="true" role="dialog" aria-labelledby="jiaobei-title">
+    <div class="jiaobei-backdrop" id="jiaobei-backdrop"></div>
+    <section class="jiaobei-card">
+      <header class="jiaobei-header">
+        <div>
+          <h2 id="jiaobei-title">向财神诚心掷筊</h2>
+          <p class="jiaobei-sub">一平一凸为圣杯 · 两平笑杯 · 两凸阴杯</p>
+        </div>
+        <div class="jiaobei-header-right">
+          <span id="jiaobei-streak" class="jiaobei-streak">连续圣杯 0 次</span>
+          <button id="btn-close-jiaobei" class="drawer-close" type="button" aria-label="关闭掷筊">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <input id="jiaobei-wish" class="jiaobei-wish" type="text" maxlength="60" placeholder="心中默念所求之事（选填，留空可直接掷筊）" />
+
+      <div class="jiaobei-stage" id="jiaobei-stage" title="点击直接掷筊，或按空格键">
+        <canvas id="jiaobei-canvas" class="jiaobei-canvas"></canvas>
+        <div id="jiaobei-result-badge" class="jiaobei-result-badge" aria-live="polite">
+          <strong id="jiaobei-result-title">请诚心问事</strong>
+          <span id="jiaobei-result-desc">默念心愿后点击「诚心掷筊」或轻点木筊盘</span>
+        </div>
+      </div>
+
+      <footer class="jiaobei-footer">
+        <div class="ux u009 jiaobei-toss-wrap">
+          <button id="btn-toss-jiaobei" class="u009-btn" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="诚心掷筊"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M12 7l4 5-4 5-4-5 4-5z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9M12 21a9 9 0 0 1-9-9M12 7l4 5-4 5-4-5 4-5z"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="jiaobei-meta">
+          <span id="jiaobei-stats" class="jiaobei-stats">圣 0 · 笑 0 · 阴 0</span>
+          <div id="jiaobei-history" class="jiaobei-history" aria-label="近期掷筊记录"></div>
+        </div>
+        <div class="ux u009 jiaobei-reset-wrap">
+          <button id="btn-reset-jiaobei" class="u009-btn u009-compact u009-subtle" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="重置"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Custom Deity Upload & Binding Modal -->
+  <div id="custom-deity-modal" class="jiaobei-modal custom-modal" aria-hidden="true" role="dialog" aria-labelledby="custom-modal-title">
+    <div class="jiaobei-backdrop" id="custom-modal-backdrop"></div>
+    <section class="jiaobei-card custom-card">
+      <header class="jiaobei-header">
+        <div>
+          <h2 id="custom-modal-title">请入自定义神像</h2>
+          <p class="jiaobei-sub">同时设定神像名称、绑定牌匾文字与灵光色系</p>
+        </div>
+        <button id="btn-close-custom-modal" class="drawer-close" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="custom-body">
+        <div class="custom-preview-col">
+          <div class="custom-preview-box">
+            <img id="custom-preview-img" src="" alt="预览" draggable="false" />
+          </div>
+          <button id="btn-repick-custom" class="binding-link" type="button">重新选图</button>
+        </div>
+
+        <div class="custom-fields-col">
+          <label class="custom-field">
+            <span>神像名称（最多 12 字）</span>
+            <input id="input-custom-name" class="jiaobei-wish" type="text" maxlength="12" placeholder="例如：关公 / 哪吒 / 老板" />
+          </label>
+          <label class="custom-field">
+            <span>绑定牌匾（推荐 4 字，最多 8 字）</span>
+            <input id="input-custom-plaque" class="jiaobei-wish" type="text" maxlength="8" value="心诚则灵" placeholder="例如：义薄云天" />
+          </label>
+          <div class="custom-field">
+            <span>灵光氛围色</span>
+            <div id="custom-aura-swatches" class="aura-swatches" role="radiogroup" aria-label="灵光氛围色">
+              <button class="aura-swatch active" type="button" data-primary="#FFD15C" data-secondary="#FF7043" title="暖金" style="--sw:#FFD15C;--sw2:#FF7043" aria-checked="true" role="radio"><span>暖金</span></button>
+              <button class="aura-swatch" type="button" data-primary="#4EF0B5" data-secondary="#FFE17A" title="碧玉" style="--sw:#4EF0B5;--sw2:#FFE17A" aria-checked="false" role="radio"><span>碧玉</span></button>
+              <button class="aura-swatch" type="button" data-primary="#5BB6FF" data-secondary="#9BF0FF" title="沧蓝" style="--sw:#5BB6FF;--sw2:#9BF0FF" aria-checked="false" role="radio"><span>沧蓝</span></button>
+              <button class="aura-swatch" type="button" data-primary="#FF7A66" data-secondary="#FFD24C" title="丹红" style="--sw:#FF7A66;--sw2:#FFD24C" aria-checked="false" role="radio"><span>丹红</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="custom-footer">
+        <div class="ux u009 u009-inline" style="flex:0 0 108px">
+          <button id="btn-cancel-custom" class="u009-btn u009-compact u009-subtle" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="取消"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </span>
+          </button>
+        </div>
+        <div class="ux u009 u009-inline">
+          <button id="btn-confirm-custom" class="u009-btn" type="button">
+            <span class="u009-fill" aria-hidden="true"></span>
+            <span class="u009-word" aria-hidden="true"><span class="u009-face" data-t="确认请入并绑定"></span></span>
+            <span class="u009-orb" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></svg>
+            </span>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script src="deities.js"></script>
+  <script src="audio.js"></script>
+  <script src="fluid.js"></script>
+  <script src="vfx.js"></script>
+  <script src="incense.js"></script>
+  <script src="jiaobei.js"></script>
+  <script src="lucian-ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

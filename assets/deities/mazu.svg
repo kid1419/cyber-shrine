@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF0E3"/>
+      <stop offset="72%" stop-color="#FFD9C0"/>
+      <stop offset="100%" stop-color="#F2B89A"/>
+    </radialGradient>
+    <linearGradient id="robeRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EE4B4B"/>
+      <stop offset="55%" stop-color="#C92A38"/>
+      <stop offset="100%" stop-color="#8C182A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B2"/>
+      <stop offset="45%" stop-color="#FFD15C"/>
+      <stop offset="100%" stop-color="#D48B1B"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8CE0F5"/>
+      <stop offset="55%" stop-color="#45A9D6"/>
+      <stop offset="100%" stop-color="#22689E"/>
+    </linearGradient>
+    <linearGradient id="jade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7FFF0"/>
+      <stop offset="55%" stop-color="#7EE2BE"/>
+      <stop offset="100%" stop-color="#35A983"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8DA1" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#FF8DA1" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Two floating mini red lanterns -->
+  <g filter="url(#glow)">
+    <g transform="translate(86 196)">
+      <line x1="0" y1="-26" x2="0" y2="-10" stroke="#3B1E14" stroke-width="4.5"/>
+      <ellipse cx="0" cy="10" rx="20" ry="22" fill="#E83B3B" stroke="#3B1E14" stroke-width="5.5"/>
+      <ellipse cx="0" cy="10" rx="10" ry="20" fill="none" stroke="#FFAE52" stroke-width="2.5" opacity="0.7"/>
+      <rect x="-11" y="-13" width="22" height="7" rx="3" fill="url(#gold)" stroke="#3B1E14" stroke-width="4"/>
+      <rect x="-10" y="29" width="20" height="7" rx="3" fill="url(#gold)" stroke="#3B1E14" stroke-width="4"/>
+      <line x1="0" y1="36" x2="0" y2="54" stroke="#F0473E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="56" r="4.5" fill="url(#gold)" stroke="#3B1E14" stroke-width="3"/>
+    </g>
+    <g transform="translate(426 196)">
+      <line x1="0" y1="-26" x2="0" y2="-10" stroke="#3B1E14" stroke-width="4.5"/>
+      <ellipse cx="0" cy="10" rx="20" ry="22" fill="#E83B3B" stroke="#3B1E14" stroke-width="5.5"/>
+      <ellipse cx="0" cy="10" rx="10" ry="20" fill="none" stroke="#FFAE52" stroke-width="2.5" opacity="0.7"/>
+      <rect x="-11" y="-13" width="22" height="7" rx="3" fill="url(#gold)" stroke="#3B1E14" stroke-width="4"/>
+      <rect x="-10" y="29" width="20" height="7" rx="3" fill="url(#gold)" stroke="#3B1E14" stroke-width="4"/>
+      <line x1="0" y1="36" x2="0" y2="54" stroke="#F0473E" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="56" r="4.5" fill="url(#gold)" stroke="#3B1E14" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Soft blue ocean waves base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M84 440 C66 432 68 402 92 396 C108 378 142 380 158 398 C178 376 220 374 256 388 C292 374 334 376 354 398 C370 380 404 378 420 396 C444 402 446 432 428 440 C384 464 128 464 84 440 Z" fill="url(#wave)"/>
+    <path d="M112 426 C134 412 154 416 168 428 M206 434 C232 420 280 420 306 434 M344 428 C358 416 378 412 400 426" fill="none" stroke="#E8FCFF" stroke-width="5"/>
+  </g>
+
+  <!-- Flowing celestial ribbon behind shoulders -->
+  <path d="M156 312 C110 296 104 344 134 366 M356 312 C402 296 408 344 378 366" fill="none" stroke="#FFE196" stroke-width="18" stroke-linecap="round"/>
+  <path d="M156 312 C110 296 104 344 134 366 M356 312 C402 296 408 344 378 366" fill="none" stroke="#3B1E14" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Robes -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M152 316 C128 344 126 386 142 414 C182 432 330 432 370 414 C386 386 384 344 360 316 C332 292 180 292 152 316 Z" fill="url(#robeRed)"/>
+    <!-- Cloud collar (云肩) -->
+    <path d="M174 300 C186 334 210 342 224 328 C236 346 276 346 288 328 C302 342 326 334 338 300 C306 288 206 288 174 300 Z" fill="url(#gold)"/>
+    <path d="M256 344 L256 418" stroke="url(#gold)" stroke-width="14"/>
+    <path d="M256 344 L256 418" stroke="#3B1E14" stroke-width="4.5"/>
+    <!-- Sleeves -->
+    <path d="M160 318 C134 342 132 378 164 394 C188 400 212 388 220 370" fill="url(#robeRed)"/>
+    <path d="M352 318 C378 342 380 378 348 394 C324 400 300 388 292 370" fill="url(#robeRed)"/>
+  </g>
+
+  <!-- Hair back -->
+  <path d="M148 214 C140 270 144 306 176 320 L336 320 C368 306 372 270 364 214 C354 148 310 120 256 120 C202 120 158 148 148 214 Z" fill="#2A1B18" stroke="#3B1E14" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Head -->
+  <path d="M164 216 C164 156 204 134 256 134 C308 134 348 156 348 216 C348 274 310 306 256 306 C202 306 164 274 164 216 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Gentle bangs -->
+  <path d="M164 198 C184 168 224 162 256 172 C288 162 328 168 348 198 C346 150 308 128 256 128 C204 128 166 150 164 198 Z" fill="#2A1B18" stroke="#3B1E14" stroke-width="6"/>
+
+  <!-- Rosy blush & forehead cinnabar mark (花钿) -->
+  <ellipse cx="198" cy="244" rx="22" ry="13" fill="url(#blush)"/>
+  <ellipse cx="314" cy="244" rx="22" ry="13" fill="url(#blush)"/>
+  <path d="M256 178 C262 186 262 194 256 200 C250 194 250 186 256 178 Z" fill="#E53935" stroke="#8C182A" stroke-width="2"/>
+
+  <!-- Serene gentle eyes & smile -->
+  <path d="M200 210 C210 202 224 202 232 208 M280 208 C288 202 302 202 312 210" fill="none" stroke="#3B1E14" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M202 226 C210 236 226 236 234 226" fill="none" stroke="#3B1E14" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M278 226 C286 236 302 236 310 226" fill="none" stroke="#3B1E14" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M244 264 C251 273 261 273 268 264" fill="none" stroke="#C63D4A" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Ornate Phoenix Crown (凤冠) -->
+  <g stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Crown base arch -->
+    <path d="M150 162 C152 94 200 66 256 66 C312 66 360 94 362 162 C330 144 182 144 150 162 Z" fill="url(#gold)"/>
+    <!-- Side phoenix wings -->
+    <path d="M148 136 C126 118 112 96 122 86 C134 80 156 98 168 118 Z" fill="#F0473E"/>
+    <path d="M364 136 C386 118 400 96 390 86 C378 80 356 98 344 118 Z" fill="#F0473E"/>
+    <!-- Center jewel crest -->
+    <path d="M256 44 L276 78 L256 104 L236 78 Z" fill="#E53935"/>
+    <circle cx="256" cy="76" r="10" fill="url(#jade)"/>
+    <!-- Ornate jewels along band -->
+    <circle cx="192" cy="130" r="11" fill="#45A9D6"/>
+    <circle cx="222" cy="116" r="11" fill="#E53935"/>
+    <circle cx="256" cy="114" r="14" fill="url(#jade)"/>
+    <circle cx="290" cy="116" r="11" fill="#E53935"/>
+    <circle cx="320" cy="130" r="11" fill="#45A9D6"/>
+    <!-- Beaded hanging tassels -->
+    <g fill="#FFF9E6" stroke="#3B1E14" stroke-width="3.5">
+      <line x1="176" y1="158" x2="176" y2="196" stroke="#D48B1B" stroke-width="3.5"/>
+      <circle cx="176" cy="166" r="5"/>
+      <circle cx="176" cy="180" r="5"/>
+      <circle cx="176" cy="196" r="6" fill="#E53935"/>
+
+      <line x1="336" y1="158" x2="336" y2="196" stroke="#D48B1B" stroke-width="3.5"/>
+      <circle cx="336" cy="166" r="5"/>
+      <circle cx="336" cy="180" r="5"/>
+      <circle cx="336" cy="196" r="6" fill="#E53935"/>
+
+      <!-- Tiny center beads -->
+      <circle cx="206" cy="158" r="5"/>
+      <circle cx="230" cy="154" r="5"/>
+      <circle cx="256" cy="154" r="6"/>
+      <circle cx="282" cy="154" r="5"/>
+      <circle cx="306" cy="158" r="5"/>
+    </g>
+  </g>
+
+  <!-- Jade Ruyi Scepter (玉如意) held in front -->
+  <g transform="translate(256 368) rotate(-18)" filter="url(#glow)">
+    <g stroke="#3B1E14" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-74 18 C-40 12 -10 -4 26 -8 C40 -10 56 -22 68 -18 C82 -14 82 14 66 20 C52 24 38 14 26 10 C-6 6 -36 22 -68 30 C-82 34 -88 20 -74 18 Z" fill="url(#jade)"/>
+      <path d="M44 -4 C54 -12 66 -8 64 2 C62 10 52 10 44 4" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.8"/>
+    </g>
+    <!-- Cute red silk tassel -->
+    <line x1="-66" y1="26" x2="-74" y2="54" stroke="#E53935" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-66" cy="26" r="6" fill="url(#gold)" stroke="#3B1E14" stroke-width="3.5"/>
+  </g>
+
+  <!-- Cute hands holding Ruyi -->
+  <g stroke="#3B1E14" stroke-width="6">
+    <circle cx="212" cy="376" r="17" fill="url(#skin)"/>
+    <circle cx="282" cy="358" r="17" fill="url(#skin)"/>
+  </g>
+
+  <!-- Sparkle highlights -->
+  <g fill="#E8FFF6" stroke="#35A983" stroke-width="2">
+    <path d="M352 326 L356 336 L366 340 L356 344 L352 354 L348 344 L338 340 L348 336 Z"/>
+    <path d="M158 318 L161 326 L169 329 L161 332 L158 340 L155 332 L147 329 L155 326 Z"/>
+  </g>
+</svg>

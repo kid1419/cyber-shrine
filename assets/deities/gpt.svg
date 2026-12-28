@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF2E6"/>
+      <stop offset="72%" stop-color="#FFDCC2"/>
+      <stop offset="100%" stop-color="#F2BC98"/>
+    </radialGradient>
+    <linearGradient id="emerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7AF7C8"/>
+      <stop offset="50%" stop-color="#19B582"/>
+      <stop offset="100%" stop-color="#0B6E52"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCF5EA"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#FFD25A"/>
+      <stop offset="100%" stop-color="#C98A1A"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6FFF4"/>
+      <stop offset="100%" stop-color="#7BD6B4"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9C8A" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FF9C8A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="jadeGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Floating geometric emerald 6-petal spiral knot behind shoulders -->
+  <g transform="translate(256 184)" filter="url(#jadeGlow)" opacity="0.92">
+    <g fill="none" stroke="url(#emerald)" stroke-width="11" stroke-linecap="round">
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(0 0 0)"/>
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(60 0 0)"/>
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(120 0 0)"/>
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(180 0 0)"/>
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(240 0 0)"/>
+      <ellipse cx="0" cy="-102" rx="22" ry="52" transform="rotate(300 0 0)"/>
+    </g>
+    <circle cx="0" cy="0" r="96" fill="none" stroke="#9EFBE0" stroke-width="3.5" stroke-dasharray="10 8" opacity="0.8"/>
+  </g>
+
+  <!-- Jade & gold cloud base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M98 444 C76 444 68 422 82 404 C92 392 110 392 122 398 C134 374 166 370 186 386 C206 370 236 372 256 382 C276 372 306 370 326 386 C346 370 378 374 390 398 C402 392 420 392 430 404 C444 422 434 444 412 444 C374 462 138 462 98 444 Z" fill="url(#cloud)"/>
+    <path d="M132 424 C150 410 172 414 180 426 M332 426 C340 414 362 410 380 424" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+
+  <!-- Celestial Taoist-inspired ivory & emerald robes -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 318 C126 346 122 384 136 414 C176 432 336 432 376 414 C390 384 386 346 362 318 C334 294 178 294 150 318 Z" fill="url(#ivory)"/>
+    <!-- Crossed emerald lapels (交领) -->
+    <path d="M190 302 L276 392 L322 302" fill="none" stroke="url(#emerald)" stroke-width="22"/>
+    <path d="M190 302 L276 392 L322 302" fill="none" stroke="#3B1E14" stroke-width="5"/>
+    <!-- Gold waist sash -->
+    <path d="M168 386 C210 400 302 400 344 386" fill="none" stroke="url(#gold)" stroke-width="14"/>
+    <!-- Flowing sleeves -->
+    <path d="M158 320 C124 342 118 378 142 396 C164 406 188 394 200 374" fill="url(#ivory)"/>
+    <path d="M354 320 C388 342 394 378 370 396 C348 406 324 394 312 374" fill="url(#ivory)"/>
+    <path d="M132 368 C142 386 168 394 188 382" fill="none" stroke="url(#emerald)" stroke-width="10"/>
+    <path d="M380 368 C370 386 344 394 324 382" fill="none" stroke="url(#emerald)" stroke-width="10"/>
+  </g>
+
+  <!-- Ears -->
+  <g stroke="#3B1E14" stroke-width="7">
+    <ellipse cx="156" cy="222" rx="19" ry="23" fill="url(#skin)"/>
+    <ellipse cx="356" cy="222" rx="19" ry="23" fill="url(#skin)"/>
+  </g>
+
+  <!-- Sage topknot & emerald ribbons -->
+  <g stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M240 100 C212 96 196 112 184 126" fill="none" stroke="#19B582" stroke-width="10"/>
+    <path d="M272 100 C300 96 316 112 328 126" fill="none" stroke="#19B582" stroke-width="10"/>
+    <circle cx="256" cy="86" r="30" fill="#23302B"/>
+    <rect x="234" y="96" width="44" height="14" rx="7" fill="url(#gold)"/>
+    <line x1="216" y1="86" x2="296" y2="86" stroke="url(#gold)" stroke-width="8"/>
+    <circle cx="212" cy="86" r="7" fill="url(#emerald)"/>
+    <circle cx="300" cy="86" r="7" fill="url(#emerald)"/>
+  </g>
+
+  <!-- Head -->
+  <path d="M164 214 C164 148 204 124 256 124 C308 124 348 148 348 214 C348 276 312 308 256 308 C200 308 164 276 164 214 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Cute soft dark-teal hair bangs -->
+  <path d="M162 198 C166 142 204 116 256 116 C308 116 346 142 350 198 C332 168 308 156 286 164 C272 148 240 148 226 164 C204 156 180 168 162 198 Z" fill="#23302B" stroke="#3B1E14" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Forehead jade mark -->
+  <path d="M256 176 L263 188 L256 198 L249 188 Z" fill="#19B582" stroke="#0B6E52" stroke-width="2"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="198" cy="244" rx="22" ry="12" fill="url(#blush)"/>
+  <ellipse cx="314" cy="244" rx="22" ry="12" fill="url(#blush)"/>
+
+  <!-- Bright serene eyes -->
+  <circle cx="216" cy="224" r="11.5" fill="#17382D"/>
+  <circle cx="212" cy="220" r="4" fill="#FFFFFF"/>
+  <circle cx="219" cy="228" r="2.2" fill="#7AF7C8"/>
+  <circle cx="296" cy="224" r="11.5" fill="#17382D"/>
+  <circle cx="292" cy="220" r="4" fill="#FFFFFF"/>
+  <circle cx="299" cy="228" r="2.2" fill="#7AF7C8"/>
+
+  <!-- Calm smile -->
+  <path d="M236 264 C246 276 266 276 276 264" fill="none" stroke="#3B1E14" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Floating luminous mint speech-bubble jade tablet on left -->
+  <g transform="translate(154 360) rotate(-10)" filter="url(#jadeGlow)">
+    <path d="M-38 -26 L38 -26 C48 -26 54 -18 54 -8 L54 16 C54 26 48 34 38 34 L-4 34 L-22 48 L-18 34 L-38 34 C-48 34 -54 26 -54 16 L-54 -8 C-54 -18 -48 -26 -38 -26 Z" fill="url(#emerald)" stroke="#3B1E14" stroke-width="5.5" stroke-linejoin="round"/>
+    <circle cx="-20" cy="4" r="6" fill="#FFFFFF"/>
+    <circle cx="0" cy="4" r="6" fill="#FFFFFF"/>
+    <circle cx="20" cy="4" r="6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Golden calligraphy brush on right -->
+  <g transform="translate(348 352) rotate(28)" filter="url(#jadeGlow)">
+    <rect x="-7" y="-56" width="14" height="92" rx="6" fill="url(#gold)" stroke="#3B1E14" stroke-width="5.5"/>
+    <path d="M-11 -52 C-12 -74 0 -90 0 -90 C0 -90 12 -74 11 -52 Z" fill="#FFFFFF" stroke="#3B1E14" stroke-width="5"/>
+    <path d="M-6 -72 C0 -84 0 -86 0 -86 C0 -86 4 -80 6 -72 Z" fill="#19B582"/>
+  </g>
+
+  <!-- Cute hands -->
+  <g stroke="#3B1E14" stroke-width="6">
+    <circle cx="206" cy="368" r="16" fill="url(#skin)"/>
+    <circle cx="328" cy="362" r="16" fill="url(#skin)"/>
+  </g>
+</svg>

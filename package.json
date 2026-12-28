@@ -1,0 +1,20 @@
+{
+  "name": "cyber-shrine",
+  "version": "1.0.0",
+  "description": "赛博电子神龛 - Windows 桌面仪式感互动神龛（支持 Wallpaper Engine）",
+  "main": "src/main.js",
+  "homepage": "https://github.com/kid1419/cyber-shrine",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kid1419/cyber-shrine.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "start:tray": "electron . --tray",
+    "build-bridge": "dotnet build desktop-bridge/DesktopBridge.csproj -c Release",
+    "test-logic": "node scripts/test_incense_math.js && node scripts/test_jiaobei.js && node scripts/test_deity_binding.js && node scripts/test_updater.js"
+  },
+  "dependencies": {
+    "electron": "^35.0.0"
+  }
+}

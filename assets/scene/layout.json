@@ -1,0 +1,38 @@
+{
+  "source": "raw_pixar",
+  "frame": {
+    "frameWidth": 1339,
+    "frameHeight": 1680,
+    "aspectRatio": 0.797,
+    "alcove": {
+      "left": 0.2777,
+      "right": 0.7216,
+      "top": 0.4133,
+      "bottom": 0.7347,
+      "width": 0.4439,
+      "height": 0.3214
+    },
+    "plaque": {
+      "left": 0.3427,
+      "top": 0.3166,
+      "width": 0.3188,
+      "height": 0.0635
+    },
+    "tabletopBackY": 0.7347,
+    "tabletopFrontY": 0.7924,
+    "tabletopCenterY": 0.7636
+  },
+  "censer": {
+    "width": 1200,
+    "height": 948,
+    "aspectRatio": 1.2658,
+    "ashCenterX": 0.5,
+    "ashCenterY": 0.1027,
+    "lipCenterY": 0.1454
+  },
+  "incensePack": {
+    "width": 188,
+    "height": 720,
+    "aspectRatio": 0.2611
+  }
+}

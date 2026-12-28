@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="skin" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFE8D0"/>
+      <stop offset="72%" stop-color="#FFD1A9"/>
+      <stop offset="100%" stop-color="#EFA87B"/>
+    </radialGradient>
+    <linearGradient id="tang" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9B2335"/>
+      <stop offset="55%" stop-color="#761726"/>
+      <stop offset="100%" stop-color="#4A0D18"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2B0"/>
+      <stop offset="48%" stop-color="#FFC947"/>
+      <stop offset="100%" stop-color="#C98012"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6CE94"/>
+      <stop offset="100%" stop-color="#C98D49"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8F7A" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FF8F7A" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Floating cute cardboard parcel box (e-commerce motif) -->
+  <g transform="translate(414 218) rotate(12)" filter="url(#glow)">
+    <g stroke="#3B1E14" stroke-width="5.5" stroke-linejoin="round">
+      <rect x="-32" y="-26" width="64" height="52" rx="7" fill="url(#box)"/>
+      <line x1="-32" y1="-8" x2="32" y2="-8"/>
+      <rect x="-10" y="-26" width="20" height="28" fill="#FFF0CF" stroke-width="4"/>
+      <path d="M-16 10 Q0 22 16 10" fill="none" stroke="#FF6F00" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Floating coin -->
+  <g transform="translate(96 202) rotate(-12)" filter="url(#glow)">
+    <circle r="22" fill="url(#gold)" stroke="#3B1E14" stroke-width="5.5"/>
+    <rect x="-6.5" y="-6.5" width="13" height="13" rx="2" fill="#FFF8D6" stroke="#3B1E14" stroke-width="4"/>
+  </g>
+
+  <!-- Gold cloud base -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 444 C78 444 68 422 82 404 C92 392 110 392 122 398 C134 374 166 370 186 386 C206 370 236 372 256 382 C276 372 306 370 326 386 C346 370 378 374 390 398 C402 392 420 392 430 404 C444 422 434 444 412 444 C374 462 138 462 100 444 Z" fill="url(#gold)"/>
+    <path d="M132 424 C150 410 172 414 180 426 M332 426 C340 414 362 410 380 424" fill="none" stroke="#FFF4C2" stroke-width="5"/>
+  </g>
+
+  <!-- Burgundy-gold Tang Suit body -->
+  <g stroke="#3B1E14" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 318 C128 344 122 384 136 414 C176 432 336 432 376 414 C390 384 384 344 362 318 C334 296 178 296 150 318 Z" fill="url(#tang)"/>
+    <!-- Mandarin collar -->
+    <path d="M210 302 L256 326 L302 302 L292 290 L220 290 Z" fill="#5D101D"/>
+    <path d="M256 326 L256 416" stroke="url(#gold)" stroke-width="6"/>
+    <!-- Traditional frog buttons (盘扣) -->
+    <g stroke="#FFD15C" stroke-width="5" stroke-linecap="round">
+      <line x1="234" y1="336" x2="278" y2="336"/>
+      <line x1="234" y1="358" x2="278" y2="358"/>
+      <line x1="234" y1="380" x2="278" y2="380"/>
+    </g>
+    <g fill="#FFD15C" stroke="#3B1E14" stroke-width="3">
+      <circle cx="256" cy="336" r="5"/>
+      <circle cx="256" cy="358" r="5"/>
+      <circle cx="256" cy="380" r="5"/>
+    </g>
+    <!-- Sleeves -->
+    <path d="M158 320 C128 338 118 370 138 388 C158 400 186 390 198 370" fill="url(#tang)"/>
+    <path d="M354 320 C384 338 394 370 374 388 C354 400 326 390 314 370" fill="url(#tang)"/>
+  </g>
+
+  <!-- Ears -->
+  <g stroke="#3B1E14" stroke-width="7">
+    <ellipse cx="152" cy="212" rx="20" ry="26" fill="url(#skin)"/>
+    <ellipse cx="360" cy="212" rx="20" ry="26" fill="url(#skin)"/>
+  </g>
+
+  <!-- Stylized distinctive Q-version head shape (slightly broad smiling jaw + high forehead) -->
+  <path d="M158 198 C158 124 202 98 256 98 C310 98 354 124 354 198 C354 268 318 308 256 308 C194 308 158 268 158 198 Z" fill="url(#skin)" stroke="#3B1E14" stroke-width="7"/>
+
+  <!-- Iconic neat short dark hair -->
+  <path d="M156 190 C150 132 184 88 256 86 C328 88 362 132 356 190 C346 154 322 132 292 130 C272 128 242 136 218 134 C190 132 168 154 156 190 Z" fill="#231F20" stroke="#3B1E14" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M196 114 C224 100 258 98 288 106" fill="none" stroke="#5A5355" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="196" cy="236" rx="24" ry="14" fill="url(#blush)"/>
+  <ellipse cx="316" cy="236" rx="24" ry="14" fill="url(#blush)"/>
+
+  <!-- Cheerful squinting eyes & wide iconic grin -->
+  <path d="M192 192 C206 184 222 184 234 192" fill="none" stroke="#231F20" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M278 192 C290 184 306 184 320 192" fill="none" stroke="#231F20" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M198 214 C208 202 224 202 234 214" fill="none" stroke="#3B1E14" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M278 214 C288 202 304 202 314 214" fill="none" stroke="#3B1E14" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Nose -->
+  <path d="M248 228 C252 238 260 238 264 228" fill="none" stroke="#C7825A" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Big joyful grin -->
+  <path d="M210 254 C226 286 286 286 302 254 C282 260 230 260 210 254 Z" fill="#FFFFFF" stroke="#3B1E14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M224 268 C240 278 272 278 288 268" fill="none" stroke="#E88B8B" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Held Golden Ingot on left-front -->
+  <g transform="translate(186 368) rotate(-8)" filter="url(#glow)">
+    <g stroke="#3B1E14" stroke-width="6" stroke-linejoin="round">
+      <ellipse cx="0" cy="-16" rx="30" ry="18" fill="url(#gold)"/>
+      <path d="M-56 -16 C-38 2 -18 6 0 6 C18 6 38 2 56 -16 C60 -2 50 18 34 24 C16 30 -16 30 -34 24 C-50 18 -60 -2 -56 -16 Z" fill="url(#gold)"/>
+    </g>
+    <circle cx="-48" cy="4" r="15" fill="url(#skin)" stroke="#3B1E14" stroke-width="5.5"/>
+  </g>
+
+  <!-- Waving / blessing hand on right -->
+  <g transform="translate(332 356)" stroke="#3B1E14" stroke-width="6" stroke-linecap="round">
+    <circle cx="0" cy="0" r="19" fill="url(#skin)"/>
+    <path d="M-8 -16 L-12 -28 M2 -18 L2 -30 M12 -14 L16 -24" stroke="#3B1E14" stroke-width="7"/>
+    <path d="M-8 -16 L-12 -28 M2 -18 L2 -30 M12 -14 L16 -24" stroke="#FFD1A9" stroke-width="3.5"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#FFF5B8" stroke="#C98012" stroke-width="2">
+    <path d="M126 308 L131 320 L143 325 L131 330 L126 342 L121 330 L109 325 L121 320 Z"/>
+    <path d="M372 288 L375 297 L384 300 L375 303 L372 312 L369 303 L360 300 L369 297 Z"/>
+  </g>
+</svg>
